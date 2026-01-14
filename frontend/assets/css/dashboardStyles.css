@@ -1,0 +1,67 @@
+.card-custom {
+        border-radius: 8px;
+        box-shadow: 0 2px 6px rgba(0, 0, 0, 0.1);
+        padding-left: 5px !important;
+        padding-right: 5px !important;
+        padding-bottom: 5px !important;
+      }
+.status-delivered {
+        color: green;
+        font-weight: bold;
+      }
+.status-pending {
+        color: orange;
+        font-weight: bold;
+      }
+.status-faulty {
+        color: red;
+        font-weight: bold;
+      }
+#table-header-custom th {
+        background-color: #145087 !important; /*  #1a5287*/
+        color: white;
+        /* text-align: center; */
+      }
+tr:nth-child(even) td {
+        background-color: #e8f0fe !important;
+      }
+      /* user */
+.sidebar-custom {
+        background-color: #0d3b66;
+      } /* deep blue sidebar */
+.btnview {
+        background-color: #145087 !important;
+        color: white;
+      }
+
+      /* settings */
+body {
+        overflow-x: hidden;
+        /* padding-top: 80px; */
+      }
+.profile-pic-preview {
+        width: 120px;
+        height: 120px;
+        border-radius: 6px;
+        object-fit: cover;
+        border: 1px solid #ddd;
+      }
+.btnsetting {
+        background-color: #145087;
+        color: white;
+      }
+.SettingsHead {
+        background-color: #145087;
+        color: white;
+      }   
+ #layout {
+        display: flex;
+      }
+#sidebar {
+        width: 250px; /* adjust as you want */
+        flex-shrink: 0;
+      }
+#main-content {
+        flex-grow: 1;
+        padding: 20px;
+      }

@@ -1,0 +1,326 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Admin Reports & Search</title>
+    <!-- Bootstrap CSS -->
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="./assets/css/styleForm.css" />
+    <link rel="stylesheet" href="./assets/css/dashboardStyles.css" />
+    <style>
+      /* Fix pie chart size */
+      #statusChart {
+        width: 300px !important;
+        height: 300px !important;
+        margin: 0 auto;
+      }
+      .table-header-custom th {
+        background-color: #145087 !important;
+        color: white;
+      }
+    </style>
+  </head>
+  <body>
+    <!-- Header -->
+    <div id="header"></div>
+
+    <div class="d-flex">
+      <!-- Sidebar -->
+      <div id="sidebar"></div>
+
+      <!-- Main Content -->
+      <div class="container-fluid p-4">
+        <!-- 🔎 Search & Filter Panel -->
+        <div class="card shadow-sm p-4 mb-4">
+          <h4 class="form-title mb-3">Search & Filter</h4>
+          <form id="filterForm" class="row g-3">
+            <!-- Equipment ID -->
+            <div class="col-md-3">
+              <label class="form-label">Equipment ID</label>
+              <input
+                type="text"
+                id="searchId"
+                class="form-control"
+                placeholder="Enter Equipment ID"
+              />
+            </div>
+
+            <!-- Equipment Name -->
+            <div class="col-md-3">
+              <label class="form-label">Equipment Name</label>
+              <input
+                type="text"
+                id="searchName"
+                class="form-control"
+                placeholder="Enter Equipment Name"
+              />
+            </div>
+
+            <!-- Status -->
+            <div class="col-md-2">
+              <label class="form-label">Status</label>
+              <select id="filterStatus" class="form-select">
+                <option value="">All</option>
+                <option>Working</option>
+                <option>Not Working</option>
+              </select>
+            </div>
+
+            <!-- Date From -->
+            <div class="col-md-2">
+              <label class="form-label">Date From</label>
+              <input type="date" id="dateFrom" class="form-control" />
+            </div>
+
+            <!-- Date To -->
+            <div class="col-md-2">
+              <label class="form-label">Date To</label>
+              <input type="date" id="dateTo" class="form-control" />
+            </div>
+
+            <!-- Buttons -->
+            <div class="col-12 text-end">
+              <button
+                type="button"
+                id="applyFilters"
+                class="btn btn-custom me-2"
+              >
+                Apply Filters
+              </button>
+              <button
+                type="reset"
+                id="resetFilters"
+                class="btn btn-outline-secondary"
+              >
+                Reset
+              </button>
+            </div>
+          </form>
+        </div>
+
+        <!-- Report Table -->
+        <div class="card card-custom p-4 mb-4">
+          <h4 class="form-title mb-3">Inspection Reports</h4>
+          <div class="table-responsive">
+            <table class="table table-bordered align-middle">
+              <thead class="table-header-custom">
+                <tr>
+                  <th>Equipment ID</th>
+                  <th>Equipment Name</th>
+                  <th>Status</th>
+                  <th>Date of Inspection</th>
+                  <th>Inspector Name</th>
+                </tr>
+              </thead>
+              <tbody id="reportTableBody">
+                <!-- Rows will be injected dynamically -->
+              </tbody>
+            </table>
+          </div>
+
+          <!-- Pagination (static demo) -->
+          <nav aria-label="Page navigation example">
+            <ul class="pagination justify-content-end">
+              <li class="page-item disabled">
+                <a class="page-link">Previous</a>
+              </li>
+              <li class="page-item active">
+                <a class="page-link" href="#">1</a>
+              </li>
+              <li class="page-item"><a class="page-link" href="#">2</a></li>
+              <li class="page-item"><a class="page-link" href="#">Next</a></li>
+            </ul>
+          </nav>
+        </div>
+
+        <!-- Analytics Section -->
+        <div class="card shadow-sm p-4">
+          <h4 class="form-title mb-3">Analytics</h4>
+          <div class="row">
+            <!-- Chart 1 -->
+            <div class="col-md-6 mb-4 d-flex justify-content-center">
+              <canvas id="statusChart"></canvas>
+            </div>
+            <!-- Chart 2 -->
+            <div class="col-md-6 mb-4">
+              <canvas id="inspectionChart"></canvas>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+    <!-- Chart.js -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+    <script>
+      // Dummy JSON dataset (replace with API later)
+      const reportsData = [
+        {
+          id: "EQ-001",
+          name: "Transformer",
+          status: "Working",
+          date: "2025-08-15",
+          inspector: "Ali Khan",
+        },
+        {
+          id: "EQ-002",
+          name: "Generator",
+          status: "Not Working",
+          date: "2025-08-20",
+          inspector: "Sara Ahmed",
+        },
+        {
+          id: "EQ-003",
+          name: "Circuit Breaker",
+          status: "Working",
+          date: "2025-08-25",
+          inspector: "Usman Ali",
+        },
+        {
+          id: "EQ-004",
+          name: "Meter",
+          status: "Not Working",
+          date: "2025-08-27",
+          inspector: "Fatima Noor",
+        },
+      ];
+
+      const tableBody = document.getElementById("reportTableBody");
+      const applyBtn = document.getElementById("applyFilters");
+      const resetBtn = document.getElementById("resetFilters");
+
+      // Chart references
+      let statusChart, inspectionChart;
+
+      // Render Table
+      function renderTable(data) {
+        tableBody.innerHTML = "";
+        data.forEach((row) => {
+          tableBody.innerHTML += `
+          <tr>
+            <td>${row.id}</td>
+            <td>${row.name}</td>
+            <td><span class="badge ${
+              row.status === "Working" ? "bg-success" : "bg-danger"
+            }">${row.status}</span></td>
+            <td>${row.date}</td>
+            <td>${row.inspector}</td>
+          </tr>
+        `;
+        });
+      }
+
+      // Render Charts
+      function renderCharts(data) {
+        const workingCount = data.filter((d) => d.status === "Working").length;
+        const notWorkingCount = data.filter(
+          (d) => d.status === "Not Working"
+        ).length;
+
+        // Destroy old charts if exist
+        if (statusChart) statusChart.destroy();
+        if (inspectionChart) inspectionChart.destroy();
+
+        // Pie chart: Working vs Not Working
+        statusChart = new Chart(document.getElementById("statusChart"), {
+          type: "pie",
+          data: {
+            labels: ["Working", "Not Working"],
+            datasets: [
+              {
+                data: [workingCount, notWorkingCount],
+                backgroundColor: ["#198754", "#dc3545"],
+              },
+            ],
+          },
+          options: {
+            responsive: false,
+            maintainAspectRatio: false,
+          },
+        });
+
+        // Bar chart: Monthly inspections (dummy grouping)
+        const months = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug"];
+        const workingData = [2, 1, 3, 2, 4, 3, 2, workingCount];
+        const notWorkingData = [1, 0, 1, 2, 1, 2, 1, notWorkingCount];
+
+        inspectionChart = new Chart(
+          document.getElementById("inspectionChart"),
+          {
+            type: "bar",
+            data: {
+              labels: months,
+              datasets: [
+                {
+                  label: "Working",
+                  data: workingData,
+                  backgroundColor: "#198754",
+                },
+                {
+                  label: "Not Working",
+                  data: notWorkingData,
+                  backgroundColor: "#dc3545",
+                },
+              ],
+            },
+            options: {
+              responsive: true,
+              plugins: { legend: { position: "bottom" } },
+            },
+          }
+        );
+      }
+
+      // Apply Filters
+      function applyFilters() {
+        const searchId = document
+          .getElementById("searchId")
+          .value.toLowerCase();
+        const searchName = document
+          .getElementById("searchName")
+          .value.toLowerCase();
+        const status = document.getElementById("filterStatus").value;
+        const dateFrom = document.getElementById("dateFrom").value;
+        const dateTo = document.getElementById("dateTo").value;
+
+        let filtered = reportsData.filter((item) => {
+          let matches = true;
+
+          if (searchId && !item.id.toLowerCase().includes(searchId))
+            matches = false;
+          if (searchName && !item.name.toLowerCase().includes(searchName))
+            matches = false;
+          if (status && item.status !== status) matches = false;
+          if (dateFrom && item.date < dateFrom) matches = false;
+          if (dateTo && item.date > dateTo) matches = false;
+
+          return matches;
+        });
+
+        renderTable(filtered);
+        renderCharts(filtered);
+      }
+
+      // Reset Filters
+      function resetFilters() {
+        renderTable(reportsData);
+        renderCharts(reportsData);
+      }
+
+      // Init
+      renderTable(reportsData);
+      renderCharts(reportsData);
+
+      applyBtn.addEventListener("click", applyFilters);
+      resetBtn.addEventListener("click", resetFilters);
+    </script>
+    <script src="./assets/js/script_admin.js"></script>
+  </body>
+</html>

@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Admin | Dashboard</title>
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="./assets/css/dashboardStyles.css" />
+  </head>
+  <body>
+    <!-- Header -->
+    <div id="header"></div>
+
+    <div class="d-flex">
+      <!-- Sidebar -->
+      <div id="sidebar"></div>
+
+      <!-- Main Content -->
+      <div class="container-fluid p-4">
+        <div class="row g-3 mb-4 mt-2">
+          <div class="col-md-3">
+            <div class="card card-custom p-2">
+              <h6>📑 Total Reports</h6>
+              <h3>120</h3>
+              <p class="text-muted">All Reports...</p>
+            </div>
+          </div>
+          <div class="col-md-3">
+            <div class="card card-custom p-2">
+              <h6>⏳ Pending Issues</h6>
+              <h3>35</h3>
+              <p class="text-muted">Waiting...</p>
+            </div>
+          </div>
+          <div class="col-md-3">
+            <div class="card card-custom p-2">
+              <h6>✔ Resolved Issues</h6>
+              <h3>70</h3>
+              <p class="text-muted">Fixed...</p>
+            </div>
+          </div>
+          <div class="col-md-3">
+            <div class="card card-custom p-2">
+              <h6>🛠 New Equipment</h6>
+              <h3>15</h3>
+              <p class="text-muted">Added this month</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Recent Reports Table -->
+        <div class="card card-custom">
+          <div class="card-header bg-light fw-bold" style="padding-left: 0%">
+            <h5>Recent Reports</h5>
+          </div>
+          <div class="card-body p-0">
+            <table class="table table-bordered mb-0">
+              <thead id="table-header-custom">
+                <tr>
+                  <th>Report ID</th>
+                  <th>Equipment Name</th>
+                  <th>Status</th>
+                  <th>Date</th>
+                  <th>Action</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>RPT-001</td>
+                  <td>Transformer A</td>
+                  <td class="status-delivered">✔ Delivered</td>
+                  <td>12-Aug</td>
+                  <td><a href="#">View</a></td>
+                </tr>
+                <tr>
+                  <td>RPT-002</td>
+                  <td>Turbine B</td>
+                  <td class="status-pending">⏳ Pending</td>
+                  <td>13-Aug</td>
+                  <td><a href="#">View</a></td>
+                </tr>
+                <tr>
+                  <td>RPT-003</td>
+                  <td>Cable Line 3</td>
+                  <td class="status-faulty">⚠ Faulty</td>
+                  <td>13-Aug</td>
+                  <td><a href="#">View</a></td>
+                </tr>
+                <tr>
+                  <td>RPT-004</td>
+                  <td>Generator C</td>
+                  <td class="status-pending">⏳ Pending</td>
+                  <td>14-Aug</td>
+                  <td><a href="#">View</a></td>
+                </tr>
+                <tr>
+                  <td>RPT-003</td>
+                  <td>Cable Line 3</td>
+                  <td class="status-faulty">⚠ Faulty</td>
+                  <td>13-Aug</td>
+                  <td><a href="#">View</a></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </div>
+    <script src="./assets/js/script_admin.js"></script>
+  </body>
+</html>
